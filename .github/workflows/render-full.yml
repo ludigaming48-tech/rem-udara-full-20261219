@@ -1,0 +1,23 @@
+name: render-full-rem-udara
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{"seg": "seg-00", "frames": "0-190"}, {"seg": "seg-01", "frames": "191-381"}, {"seg": "seg-02", "frames": "382-572"}, {"seg": "seg-03", "frames": "573-763"}, {"seg": "seg-04", "frames": "764-954"}, {"seg": "seg-05", "frames": "955-1145"}, {"seg": "seg-06", "frames": "1146-1336"}, {"seg": "seg-07", "frames": "1337-1527"}, {"seg": "seg-08", "frames": "1528-1718"}, {"seg": "seg-09", "frames": "1719-1908"}]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - run: |
+          mkdir -p out
+          time npx remotion render src/index.ts Video out/${{ matrix.seg }}.mp4 --frames=${{ matrix.frames }} --gl=swangle --codec=h264 --crf=17 --concurrency=4 --muted
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.seg }}
+          path: out/${{ matrix.seg }}.mp4
