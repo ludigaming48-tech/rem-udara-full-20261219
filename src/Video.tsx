@@ -92,7 +92,7 @@ function makeTex(key: string, w: number, h: number, draw: (g: CanvasRenderingCon
   let t = texCache.get(key); if (t) return t;
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   draw(c.getContext('2d')!);
-  t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
+  t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 1;
   texCache.set(key, t); return t;
 }
 const sapuan = (g: CanvasRenderingContext2D, w: number, h: number, n: number, cols: string[], seed = 0) => {
@@ -5790,7 +5790,7 @@ export const Video: React.FC<{mask?: string}> = ({mask}) => { MASK = mask ?? (ge
     <ThreeCanvas width={width} height={height} 
       gl={{antialias: false, toneMapping: THREE.NoToneMapping}} camera={{fov: 52, near: 0.05, far: 400}}>
       <Scene t={t} f={f} take={tk} layer="set" />
-      <EffectComposer multisampling={0}><Kuwahara seed={Math.floor(f / 3) % 8} /></EffectComposer>
+      {/* render cepat: Kuwahara off */}
     </ThreeCanvas></div>
     <div style={{position: 'absolute', inset: 0, filter: GRADE[tk] || undefined}}>
     <ThreeCanvas width={width} height={height}

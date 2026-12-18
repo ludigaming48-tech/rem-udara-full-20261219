@@ -24,7 +24,7 @@ jobs:
           mkdir -p out
           FR="${{ inputs.frames }}"
           if [ -n "$FR" ] && [ "${{ matrix.seg }}" != "seg-00" ]; then echo skip; exit 0; fi
-          time npx remotion render src/index.ts Video out/${{ matrix.seg }}.mp4 --frames=${{ inputs.frames || matrix.frames }} --gl=swangle --codec=h264 --crf=17 --concurrency=4 --scale=0.5 --muted
+          time npx remotion render src/index.ts Video out/${{ matrix.seg }}.mp4 --frames=${{ inputs.frames || matrix.frames }} --gl=swangle --codec=h264 --crf=17 --concurrency=2 --muted
       - uses: actions/upload-artifact@v4
         if: inputs.frames == '' || matrix.seg == 'seg-00'
         with:
