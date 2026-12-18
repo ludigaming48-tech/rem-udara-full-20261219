@@ -5659,7 +5659,7 @@ const Scene: React.FC<{t: number; f: number; take: number; layer?: 'set' | 'toko
     {!MASK && layer !== 'tokoh' && <fog attach="fog" args={c.fog} />}
     <CamRig s={s} /><MaskRig />
     <hemisphereLight args={c.hemi} />
-    <directionalLight position={c.sun} intensity={c.i} color={c.warna} castShadow={layer !== 'tokoh'}
+    <directionalLight position={c.sun} intensity={c.i} color={c.warna} castShadow={false}
       shadow-mapSize={[2048, 2048]} shadow-camera-left={-14} shadow-camera-right={14} shadow-camera-top={14}
       shadow-camera-bottom={-14} shadow-camera-near={1} shadow-camera-far={50} shadow-bias={-0.0003} shadow-normalBias={0.02} />
     <directionalLight position={[-7, 4, 10]} intensity={c.isi} color="#dfe9f5" />
@@ -5782,19 +5782,19 @@ export const Video: React.FC<{mask?: string}> = ({mask}) => { MASK = mask ?? (ge
   // acuan 9,7, sat 49,0 acuan 49,5, kosong 55,3 acuan 55,1).
   const canvas = (tk: number) => MASK ? (
     <div style={{position: 'absolute', inset: 0}}>
-    <ThreeCanvas width={width} height={height} shadows="soft"
-      gl={{antialias: true, toneMapping: THREE.NoToneMapping}} camera={{fov: 52, near: 0.05, far: 400}}>
+    <ThreeCanvas width={width} height={height} 
+      gl={{antialias: false, toneMapping: THREE.NoToneMapping}} camera={{fov: 52, near: 0.05, far: 400}}>
       <Scene t={t} f={f} take={tk} />
     </ThreeCanvas></div>) : (<>
     <div style={{position: 'absolute', inset: 0, filter: GRADE[tk] || undefined}}>
-    <ThreeCanvas width={width} height={height} shadows="soft"
-      gl={{antialias: true, toneMapping: THREE.NoToneMapping}} camera={{fov: 52, near: 0.05, far: 400}}>
+    <ThreeCanvas width={width} height={height} 
+      gl={{antialias: false, toneMapping: THREE.NoToneMapping}} camera={{fov: 52, near: 0.05, far: 400}}>
       <Scene t={t} f={f} take={tk} layer="set" />
       <EffectComposer multisampling={0}><Kuwahara seed={Math.floor(f / 3) % 8} /></EffectComposer>
     </ThreeCanvas></div>
     <div style={{position: 'absolute', inset: 0, filter: GRADE[tk] || undefined}}>
     <ThreeCanvas width={width} height={height}
-      gl={{antialias: true, alpha: true, toneMapping: THREE.NoToneMapping}} camera={{fov: 52, near: 0.05, far: 400}}
+      gl={{antialias: false, alpha: true, toneMapping: THREE.NoToneMapping}} camera={{fov: 52, near: 0.05, far: 400}}
       onCreated={({gl}) => gl.setClearColor(0x000000, 0)}>
       <Scene t={t} f={f} take={tk} layer="tokoh" />
     </ThreeCanvas></div></>);
